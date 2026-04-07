@@ -1,5 +1,5 @@
 {
-  "name": "Insight Ladder",
-  "description": "A 10-step proficiency ladder generator for any topic, helping you assess your depth of knowledge from basic familiarity to expert judgment.",
+  "name": "ProofOfX",
+  "description": "The verification protocol for knowledge depth. A clinical assessment of expertise across any domain.",
   "requestFramePermissions": []
 }

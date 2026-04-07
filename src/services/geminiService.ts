@@ -17,7 +17,7 @@ export interface LadderData {
 export async function generateLadder(topic: string): Promise<LadderData> {
   const response = await ai.models.generateContent({
     model: "gemini-3-flash-preview",
-    contents: `Generate a 10-step proficiency ladder for the topic: "${topic}".
+    contents: `Generate a 10-step proficiency ladder for the topic: "${topic}" as part of the ProofOfX protocol.
     
     The ladder should progress from basic familiarity (Level 1) to expert judgment and meta-cognition (Level 10).
     Steps 1-3: Basic recognition and recall.
@@ -33,6 +33,7 @@ export async function generateLadder(topic: string): Promise<LadderData> {
     - "I can compare A and B based on specific criteria C."
     
     Each milestone must be written in the first person (e.g., "I can...").
+    Tone: Natural, skill-based, and encouraging yet objective.
     Provide the output in JSON format.`,
     config: {
       responseMimeType: "application/json",

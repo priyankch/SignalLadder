@@ -45,7 +45,7 @@ export default function App() {
       setLadder(data);
       setCheckedLevels(new Set());
     } catch (err) {
-      setError('Failed to generate ladder. Please try again.');
+      setError('PROTOCOL ERROR: FAILED TO GENERATE DATA.');
       console.error(err);
     } finally {
       setIsLoading(false);
@@ -103,10 +103,10 @@ export default function App() {
                   <div className="h-px w-16 bg-ink/10" />
                 </div>
                 <h1 className="font-serif text-6xl font-light tracking-tight text-ink md:text-8xl">
-                  Insight Ladder
+                  ProofOfX
                 </h1>
                 <p className="mx-auto max-w-md font-serif text-xl italic text-ink/50">
-                  A digital editorial for measuring the depth of your understanding.
+                  The verification protocol for knowledge depth.
                 </p>
               </div>
 
@@ -116,7 +116,7 @@ export default function App() {
                     type="text"
                     value={topic}
                     onChange={(e) => setTopic(e.target.value)}
-                    placeholder="Enter a topic of inquiry..."
+                    placeholder="Identify Topic (e.g., Mechanism Design)_"
                     className="w-full border-b border-ink/20 bg-transparent py-6 text-center font-serif text-3xl font-light transition-all focus:border-ink focus:outline-none placeholder:italic placeholder:text-ink/40"
                     autoFocus
                   />
@@ -125,7 +125,7 @@ export default function App() {
                     disabled={!topic.trim()}
                     className="mt-12 font-sans text-[10px] font-bold uppercase tracking-[0.3em] text-ink/50 transition-all hover:tracking-[0.4em] hover:text-ink disabled:opacity-10 disabled:hover:tracking-[0.3em]"
                   >
-                    Begin Inquiry
+                    INITIATE PROTOCOL
                   </button>
                 </div>
                 {error && (
@@ -134,7 +134,7 @@ export default function App() {
               </form>
 
               <div className="flex flex-wrap justify-center gap-8 pt-12 font-sans text-[10px] font-bold uppercase tracking-[0.2em] text-ink/40">
-                {['Quantum Computing', 'Baking', 'Stoicism', 'Game Theory'].map((t) => (
+                {['Mechanism Design', 'Quantum Computing', 'Stoicism', 'Game Theory'].map((t) => (
                   <button
                     key={t}
                     onClick={() => setTopic(t)}
@@ -167,8 +167,8 @@ export default function App() {
                 </div>
               </div>
               <div className="space-y-3">
-                <h2 className="font-serif text-3xl italic text-ink/80">Curating your path...</h2>
-                <p className="font-sans text-[10px] font-bold uppercase tracking-[0.25em] text-ink/50">Inquiry: {topic}</p>
+                <h2 className="font-serif text-3xl italic text-ink/80">Climbing the ladder...</h2>
+                <p className="font-sans text-[10px] font-bold uppercase tracking-[0.25em] text-ink/50">Protocol: {topic}</p>
               </div>
             </motion.div>
           ) : (
@@ -185,14 +185,14 @@ export default function App() {
                     className="flex items-center gap-2 transition-colors hover:text-ink"
                   >
                     <ArrowLeft size={12} />
-                    New Inquiry
+                    TERMINATE SESSION
                   </button>
                   <button
                     onClick={resetProgress}
                     className="flex items-center gap-2 transition-colors hover:text-ink"
                   >
                     <RefreshCw size={12} />
-                    Reset
+                    CLEAR DATA
                   </button>
                 </div>
 
