@@ -3,34 +3,28 @@
  * SPDX-License-Identifier: Apache-2.0
  */
 
-import React, { useState, useMemo, useEffect } from 'react';
+import React, { useState, useMemo } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
 import { 
-  CheckCircle, 
   ArrowLeft, 
   RefreshCw, 
   Sparkles, 
-  ChevronRight,
-  Target,
-  Trophy,
-  Info
+  Info,
+  Check
 } from 'lucide-react';
 import { cn } from './lib/utils';
 import { generateLadder, type LadderData, type Milestone } from './services/geminiService';
 
 type Zone = {
   name: string;
-  color: string;
-  bg: string;
-  border: string;
   text: string;
 };
 
 const ZONES: Record<string, Zone> = {
-  bluff: { name: 'Bluff Zone', color: 'slate', bg: 'bg-slate-100', border: 'border-slate-200', text: 'text-slate-700' },
-  familiar: { name: 'Familiar Zone', color: 'green', bg: 'bg-emerald-100', border: 'border-emerald-200', text: 'text-emerald-700' },
-  practitioner: { name: 'Practitioner Zone', color: 'blue', bg: 'bg-blue-100', border: 'border-blue-200', text: 'text-blue-700' },
-  expert: { name: 'Expert Zone', color: 'purple', bg: 'bg-purple-100', border: 'border-purple-200', text: 'text-purple-700' },
+  bluff: { name: 'Bluff Zone', text: 'text-slate-500' },
+  familiar: { name: 'Familiar Zone', text: 'text-emerald-800' },
+  practitioner: { name: 'Practitioner Zone', text: 'text-forest' },
+  expert: { name: 'Expert Zone', text: 'text-burgundy' },
 };
 
 export default function App() {
@@ -93,63 +87,58 @@ export default function App() {
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 font-sans text-slate-900 selection:bg-blue-100">
-      <div className="mx-auto max-w-2xl px-4 py-12 md:py-20">
+    <div className="min-h-screen bg-cream selection:bg-burgundy/10">
+      <div className="mx-auto max-w-3xl px-6 py-16 md:py-24">
         <AnimatePresence mode="wait">
           {!ladder && !isLoading ? (
             <motion.div
               key="landing"
-              initial={{ opacity: 0, y: 20 }}
+              initial={{ opacity: 0, y: 10 }}
               animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -20 }}
-              className="space-y-8 text-center"
+              exit={{ opacity: 0, y: -10 }}
+              className="space-y-16 text-center"
             >
-              <div className="space-y-3">
-                <motion.div 
-                  initial={{ scale: 0.8 }}
-                  animate={{ scale: 1 }}
-                  className="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-blue-600 text-white shadow-xl shadow-blue-200"
-                >
-                  <Target size={32} />
-                </motion.div>
-                <h1 className="text-4xl font-bold tracking-tight text-slate-900 md:text-5xl">
+              <div className="space-y-8">
+                <div className="flex justify-center">
+                  <div className="h-px w-16 bg-ink/10" />
+                </div>
+                <h1 className="font-serif text-6xl font-light tracking-tight text-ink md:text-8xl">
                   Insight Ladder
                 </h1>
-                <p className="mx-auto max-w-md text-lg text-slate-500">
-                  Assess your depth of knowledge. Generate a 10-step proficiency ladder for any topic.
+                <p className="mx-auto max-w-md font-serif text-xl italic text-ink/50">
+                  A digital editorial for measuring the depth of your understanding.
                 </p>
               </div>
 
-              <form onSubmit={handleGenerate} className="relative mx-auto max-w-md">
-                <div className="relative">
+              <form onSubmit={handleGenerate} className="mx-auto max-w-lg space-y-8">
+                <div className="group relative">
                   <input
                     type="text"
                     value={topic}
                     onChange={(e) => setTopic(e.target.value)}
-                    placeholder="Enter a topic (e.g., Quantum Computing)"
-                    className="w-full rounded-2xl border-none bg-white p-5 pr-36 text-lg shadow-lg ring-1 ring-slate-200 transition-all focus:ring-2 focus:ring-blue-500 focus:outline-none"
+                    placeholder="Enter a topic of inquiry..."
+                    className="w-full border-b border-ink/20 bg-transparent py-6 text-center font-serif text-3xl font-light transition-all focus:border-ink focus:outline-none placeholder:italic placeholder:text-ink/40"
                     autoFocus
                   />
                   <button
                     type="submit"
                     disabled={!topic.trim()}
-                    className="absolute right-2 top-2 bottom-2 rounded-xl bg-blue-600 px-6 font-semibold text-white shadow-md transition-all hover:bg-blue-700 active:scale-95 disabled:opacity-50 disabled:hover:bg-blue-600"
+                    className="mt-12 font-sans text-[10px] font-bold uppercase tracking-[0.3em] text-ink/50 transition-all hover:tracking-[0.4em] hover:text-ink disabled:opacity-10 disabled:hover:tracking-[0.3em]"
                   >
-                    Generate
+                    Begin Inquiry
                   </button>
                 </div>
                 {error && (
-                  <p className="mt-3 text-sm font-medium text-rose-500">{error}</p>
+                  <p className="font-sans text-[10px] font-bold uppercase tracking-widest text-burgundy">{error}</p>
                 )}
               </form>
 
-              <div className="flex flex-wrap justify-center gap-2 text-sm text-slate-400">
-                <span>Try:</span>
-                {['Baking', 'React Hooks', 'Stoicism', 'Game Theory'].map((t) => (
+              <div className="flex flex-wrap justify-center gap-8 pt-12 font-sans text-[10px] font-bold uppercase tracking-[0.2em] text-ink/40">
+                {['Quantum Computing', 'Baking', 'Stoicism', 'Game Theory'].map((t) => (
                   <button
                     key={t}
                     onClick={() => setTopic(t)}
-                    className="rounded-full bg-slate-200/50 px-3 py-1 transition-colors hover:bg-slate-200 hover:text-slate-600"
+                    className="transition-colors hover:text-ink"
                   >
                     {t}
                   </button>
@@ -162,118 +151,102 @@ export default function App() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className="space-y-8 py-12 text-center"
+              className="flex min-h-[60vh] flex-col items-center justify-center space-y-12 text-center"
             >
-              <div className="relative mx-auto h-24 w-24">
+              <div className="relative">
                 <motion.div
                   animate={{ 
-                    scale: [1, 1.2, 1],
-                    rotate: [0, 180, 360]
+                    scale: [1, 1.15, 1],
+                    opacity: [0.2, 0.5, 0.2]
                   }}
-                  transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-                  className="absolute inset-0 rounded-3xl bg-blue-100"
+                  transition={{ duration: 2.5, repeat: Infinity, ease: "easeInOut" }}
+                  className="h-32 w-32 rounded-full border border-ink/10"
                 />
-                <div className="absolute inset-0 flex items-center justify-center text-blue-600">
-                  <Sparkles size={40} className="animate-pulse" />
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <Sparkles size={28} className="text-ink/20" />
                 </div>
               </div>
-              <div className="space-y-2">
-                <h2 className="text-2xl font-semibold text-slate-900">Climbing the ladder...</h2>
-                <p className="text-slate-500">Structuring milestones for "{topic}"</p>
-              </div>
-              <div className="mx-auto max-w-sm space-y-4">
-                {[1, 2, 3].map(i => (
-                  <div key={i} className="h-16 animate-pulse rounded-xl bg-white shadow-sm ring-1 ring-slate-100" />
-                ))}
+              <div className="space-y-3">
+                <h2 className="font-serif text-3xl italic text-ink/80">Curating your path...</h2>
+                <p className="font-sans text-[10px] font-bold uppercase tracking-[0.25em] text-ink/50">Inquiry: {topic}</p>
               </div>
             </motion.div>
           ) : (
             <motion.div
               key="results"
-              initial={{ opacity: 0, x: 20 }}
-              animate={{ opacity: 1, x: 0 }}
-              className="space-y-8"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              className="space-y-24"
             >
-              <div className="flex items-center justify-between">
-                <button
-                  onClick={startOver}
-                  className="flex items-center gap-2 text-sm font-medium text-slate-500 transition-colors hover:text-blue-600"
-                >
-                  <ArrowLeft size={16} />
-                  Start Over
-                </button>
-                <div className="flex gap-2">
+              <header className="space-y-12 border-b border-ink/10 pb-16">
+                <div className="flex items-center justify-between font-sans text-[10px] font-bold uppercase tracking-[0.25em] text-ink/50">
+                  <button
+                    onClick={startOver}
+                    className="flex items-center gap-2 transition-colors hover:text-ink"
+                  >
+                    <ArrowLeft size={12} />
+                    New Inquiry
+                  </button>
                   <button
                     onClick={resetProgress}
-                    className="flex items-center gap-2 rounded-lg px-3 py-1.5 text-sm font-medium text-slate-500 transition-colors hover:bg-slate-100 hover:text-slate-900"
+                    className="flex items-center gap-2 transition-colors hover:text-ink"
                   >
-                    <RefreshCw size={14} />
+                    <RefreshCw size={12} />
                     Reset
                   </button>
                 </div>
-              </div>
 
-              <div className="space-y-4">
-                <div className="space-y-1">
-                  <h2 className="text-3xl font-bold tracking-tight text-slate-900">{ladder?.topic}</h2>
-                  <p className="text-slate-500">{ladder?.summary}</p>
+                <div className="space-y-6">
+                  <h2 className="font-serif text-6xl font-light tracking-tight text-ink md:text-8xl">
+                    {ladder?.topic}
+                  </h2>
+                  <p className="max-w-2xl font-serif text-2xl italic leading-relaxed text-ink/60">
+                    {ladder?.summary}
+                  </p>
                 </div>
 
-                <div className="sticky top-4 z-10 space-y-3 rounded-2xl bg-white/80 p-6 shadow-xl shadow-slate-200/50 ring-1 ring-slate-200 backdrop-blur-md">
-                  <div className="flex items-center justify-between">
-                    <div className="space-y-1">
-                      <span className="text-xs font-bold tracking-wider text-slate-400 uppercase">Current Proficiency</span>
-                      <div className="flex items-center gap-3">
-                        <span className="text-3xl font-black text-slate-900">{score}</span>
-                        <span className="text-slate-300">/</span>
-                        <span className="text-lg font-bold text-slate-400">20</span>
-                        <div className={cn(
-                          "ml-2 flex items-center gap-1.5 rounded-full px-3 py-1 text-xs font-bold uppercase tracking-wide shadow-sm ring-1 ring-inset",
-                          currentZone.bg, currentZone.text, currentZone.border
-                        )}>
-                          <Trophy size={12} />
-                          {currentZone.name}
-                        </div>
-                      </div>
-                    </div>
-                    <div className="hidden text-right md:block">
-                      <div className="text-xs font-medium text-slate-400">Milestones</div>
-                      <div className="text-lg font-bold text-slate-700">{checkedLevels.size} / 10</div>
+                <div className="flex flex-wrap items-center gap-12 pt-8">
+                  <div className="space-y-2">
+                    <span className="font-sans text-[10px] font-bold uppercase tracking-widest text-ink/40">Proficiency Score</span>
+                    <div className="flex items-baseline gap-3">
+                      <span className="font-serif text-5xl font-light">{score}</span>
+                      <span className="font-serif text-2xl text-ink/20">/ 20</span>
                     </div>
                   </div>
-                  <div className="h-3 w-full overflow-hidden rounded-full bg-slate-100">
-                    <motion.div
-                      className={cn(
-                        "h-full transition-all duration-500",
-                        score <= 4 ? "bg-slate-400" : 
-                        score <= 9 ? "bg-emerald-500" : 
-                        score <= 15 ? "bg-blue-500" : "bg-purple-500"
-                      )}
-                      initial={{ width: 0 }}
-                      animate={{ width: `${(score / 20) * 100}%` }}
+                  <div className="space-y-2">
+                    <span className="font-sans text-[10px] font-bold uppercase tracking-widest text-ink/40">Current Status</span>
+                    <div className={cn("font-serif text-3xl italic", currentZone.text)}>
+                      {currentZone.name}
+                    </div>
+                  </div>
+                </div>
+              </header>
+
+              <div className="relative">
+                {/* Timeline Line */}
+                <div className="absolute left-[13px] top-6 bottom-6 w-px bg-ink/10" />
+
+                <div className="space-y-16">
+                  {ladder?.milestones.map((milestone, idx) => (
+                    <MilestoneItem
+                      key={milestone.level}
+                      milestone={milestone}
+                      isChecked={checkedLevels.has(milestone.level)}
+                      onToggle={() => toggleLevel(milestone.level)}
+                      index={idx}
                     />
-                  </div>
+                  ))}
                 </div>
               </div>
 
-              <div className="space-y-4">
-                {ladder?.milestones.map((milestone, idx) => (
-                  <MilestoneItem
-                    key={milestone.level}
-                    milestone={milestone}
-                    isChecked={checkedLevels.has(milestone.level)}
-                    onToggle={() => toggleLevel(milestone.level)}
-                    index={idx}
-                  />
-                ))}
-              </div>
-
-              <div className="rounded-2xl bg-blue-50 p-6 text-center ring-1 ring-blue-100">
-                <Info size={20} className="mx-auto mb-2 text-blue-500" />
-                <p className="text-sm text-blue-700">
-                  Be honest with your self-assessment. The goal is to identify gaps in your understanding, not just to reach the top.
-                </p>
-              </div>
+              <footer className="border-t border-ink/10 pt-16 text-center">
+                <div className="mx-auto max-w-md space-y-6">
+                  <div className="h-px w-12 bg-ink/20 mx-auto" />
+                  <p className="font-serif text-base italic leading-relaxed text-ink/50">
+                    A true measure of expertise is the ability to recognize the limits of one's own knowledge. Tick only what you have truly mastered.
+                  </p>
+                </div>
+              </footer>
             </motion.div>
           )}
         </AnimatePresence>
@@ -296,53 +269,70 @@ const MilestoneItem: React.FC<MilestoneItemProps> = ({
   index
 }) => {
   const points = milestone.level <= 3 ? 1 : milestone.level <= 7 ? 2 : 3;
+  const accentColor = milestone.level > 7 ? 'bg-burgundy' : milestone.level > 3 ? 'bg-forest' : 'bg-ink';
 
   return (
-    <motion.button
-      initial={{ opacity: 0, y: 10 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ delay: index * 0.05 }}
-      onClick={onToggle}
-      className={cn(
-        "group relative flex w-full items-start gap-4 rounded-2xl bg-white p-5 text-left transition-all hover:shadow-md ring-1 ring-slate-200",
-        isChecked ? "bg-blue-50/50 ring-blue-200" : "hover:ring-slate-300"
-      )}
+    <motion.div
+      initial={{ opacity: 0, x: -15 }}
+      animate={{ opacity: 1, x: 0 }}
+      transition={{ delay: index * 0.1, duration: 0.8 }}
+      className="group relative flex items-start gap-12"
     >
-      <div className={cn(
-        "mt-1 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 transition-all",
-        isChecked 
-          ? "border-blue-600 bg-blue-600 text-white" 
-          : "border-slate-200 group-hover:border-slate-300"
-      )}>
-        {isChecked && <CheckCircle size={14} strokeWidth={3} />}
+      {/* Timeline Node */}
+      <div className="relative z-10 mt-3 flex h-[27px] w-[27px] shrink-0 items-center justify-center">
+        <button
+          onClick={onToggle}
+          className={cn(
+            "h-2 w-2 rounded-full transition-all duration-1000 ease-out",
+            isChecked 
+              ? cn("h-6 w-6", accentColor) 
+              : "bg-cream ring-1 ring-ink/10 hover:ring-ink/30"
+          )}
+        >
+          <AnimatePresence>
+            {isChecked && (
+              <motion.div
+                initial={{ opacity: 0, scale: 0.3 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.3 }}
+                className="flex items-center justify-center text-white"
+              >
+                <Check size={12} strokeWidth={4} />
+              </motion.div>
+            )}
+          </AnimatePresence>
+        </button>
+        
+        {/* Bloom Effect */}
+        <AnimatePresence>
+          {isChecked && (
+            <motion.div
+              initial={{ scale: 0.5, opacity: 0 }}
+              animate={{ scale: 2.5, opacity: 0 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 1.2, ease: "easeOut" }}
+              className={cn("absolute inset-0 rounded-full", accentColor)}
+            />
+          )}
+        </AnimatePresence>
       </div>
-      
-      <div className="flex-1 space-y-1">
-        <div className="flex items-center justify-between">
-          <span className="text-[10px] font-bold tracking-widest text-slate-400 uppercase">
-            Level {milestone.level} • {milestone.type}
-          </span>
-          <span className={cn(
-            "text-[10px] font-bold tracking-wider uppercase",
-            isChecked ? "text-blue-600" : "text-slate-400"
-          )}>
-            {points} {points === 1 ? 'Point' : 'Points'}
-          </span>
+
+      {/* Content */}
+      <button
+        onClick={onToggle}
+        className="flex-1 space-y-3 text-left transition-opacity hover:opacity-70"
+      >
+        <div className="flex items-center justify-between font-sans text-[10px] font-bold uppercase tracking-[0.25em] text-ink/40">
+          <span>Level {milestone.level} • {milestone.type}</span>
+          <span>{points} {points === 1 ? 'pt' : 'pts'}</span>
         </div>
         <p className={cn(
-          "text-base leading-relaxed transition-colors",
-          isChecked ? "font-medium text-slate-900" : "text-slate-600"
+          "font-serif text-2xl leading-relaxed transition-colors duration-700",
+          isChecked ? "text-ink" : "text-ink/60"
         )}>
           {milestone.text}
         </p>
-      </div>
-      
-      <div className={cn(
-        "absolute right-4 top-1/2 -translate-y-1/2 opacity-0 transition-all group-hover:translate-x-1 group-hover:opacity-100",
-        isChecked ? "text-blue-400" : "text-slate-300"
-      )}>
-        <ChevronRight size={20} />
-      </div>
-    </motion.button>
+      </button>
+    </motion.div>
   );
 }
